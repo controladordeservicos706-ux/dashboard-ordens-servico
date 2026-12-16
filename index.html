@@ -207,7 +207,7 @@ const nz=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowe
 /* cfg guarda SUAS edições: RL=lista de regiões, OV=unidade->região escolhida, RM=renomeações */
 /* A unidade é identificada pelo CÓDIGO (número antes do "-"), então a memória vale mesmo se o nome mudar entre planilhas */
 const nm=u=>nz(String(u).replace(/^\s*\d+\s*-\s*/,''));/* nome sem o código, para ordem alfabética */
-const ukey=u=>{const m=String(u).match(/^\s*(\d+)\s*-/);return m?m[1]:nz(u)};
+const ukey=u=>{const m=String(u??'').trim().match(/^(\d+)\s*-/);return m?String(Number(m[1])):nz(String(u??''))};
 function norm(c){if(c.v!==2)return{v:2,RL:DEF_RL.slice(),OV:{},RM:{}};const o={};for(const k in (c.OV||{}))o[ukey(k)]=c.OV[k];c.OV=o;c.RM=c.RM||{};return c}
 /* TABELA DE UNIDADES: código \t região \t cidade (edite aqui para mudar o padrão) */
 const UNITS_TXT=`Unidade	Região	Cidade
