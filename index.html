@@ -98,7 +98,15 @@ td{font-size:13px}
 }
 
 /* mapa ao lado da tabela (em telas estreitas o mapa vem acima) */
-.w{max-width:1480px}
+.w{max-width:1600px}
+.workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.filters{position:sticky;top:12px;align-self:start;min-width:0;max-height:calc(100vh - 24px);overflow:auto;scrollbar-gutter:stable}
+.filters .sec{margin-top:18px}
+#flt .fg{grid-template-columns:1fr;gap:14px}
+#flt .row{align-items:flex-start}
+#flt .bar{display:flex;flex-direction:column;margin:0 0 12px}
+#flt .bar input,#flt .bar select{width:100%;min-width:0}
+.maincontent{min-width:0}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:start}
 .lt{min-width:0}
 .rt{position:sticky;top:12px;align-self:start;z-index:8}
@@ -107,12 +115,20 @@ td{font-size:13px}
 /* Mantém o título da seção e o mapa visíveis; a rolagem longa fica na tabela */
 .sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 2px;margin-top:16px}
 .tw{max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-@media (max-width:1100px){
+@media (max-width:1250px){
+ .workspace{grid-template-columns:220px minmax(0,1fr);gap:12px}
  .split{grid-template-columns:1fr}
  .rt{position:sticky;top:8px;order:-1}
  .tw{max-height:55vh}
 }
+@media (max-width:850px){
+ .workspace{grid-template-columns:1fr}
+ .filters{position:static;max-height:none;overflow:visible}
+ #flt .fg{grid-template-columns:1fr 1fr}
+}
 @media print{
+ .workspace{display:block}
+ .filters{position:static;max-height:none;overflow:visible}
  .split{grid-template-columns:1fr}
  .rt{position:static;order:-1}
  .tw{max-height:none;overflow:visible}
@@ -147,8 +163,14 @@ td{font-size:13px}
     <input id="file" type="file" accept=".xlsx,.xls,.csv" class="hide">
   </div>
   <div id="dash" class="hide">
-    <div class="sec">Filtros</div>
-    <div class="card" id="flt">
+    <div class="workspace">
+      <aside class="filters">
+        <div class="sec">Filtros</div>
+        <div class="card" id="flt">
+          <div class="bar">
+            <input id="q" type="search" placeholder="Buscar OS, unidade, item, chamado…">
+            <select id="fp"></select>
+          </div>
       <div class="fg"><div><div class="lab">Status</div><div id="cs" class="row"></div></div><div><div class="lab">Região</div><div id="cr" class="row"></div></div></div>
       <div class="row" style="justify-content:space-between;align-items:center"><div class="row" style="margin:0;gap:8px"><span class="mu" style="font-size:12px">Toque em um ou mais para filtrar</span><span id="tags" class="tags"></span></div><button id="clr" type="button">Limpar filtros</button></div>
       <details><summary>⚙️ Gerenciar unidades e regiões</summary>
@@ -165,7 +187,9 @@ td{font-size:13px}
         <div id="map" class="grid map"></div>
         <button id="apply" class="p" style="margin-top:10px">Aplicar</button>
       </details>
-    </div>
+        </div>
+      </aside>
+      <main class="maincontent">
     <div class="sec">Indicadores</div>
     <div id="kpis" class="grid kpis"></div>
     <div class="sec">Análises</div>
@@ -177,17 +201,14 @@ td{font-size:13px}
 
     <div class="sec">Chamados e localização</div>
     <div class="split"><div class="lt">
-    <div class="bar">
-      <input id="q" type="search" placeholder="Buscar OS, unidade, item, chamado…">
-      <select id="fp"></select>
-    </div>
     <div class="row" style="justify-content:space-between;align-items:center;margin:0"><div class="mu" id="cnt"></div><button id="cpall" type="button" title="Copiar a lista filtrada para cobrança">📋 Copiar lista</button></div>
     <div class="card tw"><table><thead><tr><th>OS</th><th>Unidade</th><th>Região</th><th>Item</th><th>Chamado</th><th>Status</th><th>Abertura</th><th>Dias em Aberto</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
     <div class="rt">
 <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div></div>
     </div></div>
-    
+      </main>
+    </div>
   </div>
 </div>
 <div id="toast" role="status"></div>
