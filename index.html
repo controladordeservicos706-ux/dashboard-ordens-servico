@@ -44,7 +44,7 @@ tbody tr:last-child td{border-bottom:0}
 th{font-size:11px;color:var(--mu);position:sticky;top:0;background:var(--card);text-transform:uppercase;letter-spacing:.05em}
 .b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,currentColor 13%,transparent)}
 .s0{color:var(--c1)}.s1{color:var(--c2)}.s2{color:var(--c3)}.s3{color:var(--c4)}.s4{color:var(--c5)}
-.r{color:var(--red)}.y{color:var(--yel)}.g{color:var(--grn)}
+.r{color:var(--red)}.y{color:var(--yel)}.g{color:var(--grn)}.age-alert{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:#ff1f1f;color:#fff;font-weight:800;white-space:nowrap;box-shadow:0 0 0 1px #d90000 inset}
 details{margin:10px 0}summary{cursor:pointer;color:var(--ac);font-weight:500}
 .map{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:8px}
 .map label{font-size:12px;color:var(--mu);display:block}.map select{width:100%}
@@ -451,7 +451,7 @@ function list(b){const qs=$('q').value.split(/[%,;|]/).map(t=>nz(t).trim()).filt
  a.sort((x,y)=>nm(x.un).localeCompare(nm(y.un),'pt',{numeric:true})||((x.ab?x.ab.getTime():9e15)-(y.ab?y.ab.getTime():9e15)));
  LAST=a;
  $('cnt').textContent=`${a.length} chamado${a.length!==1?'s':''}`+(selA!==null?' · aberto há '+AGE[selA]:'')+(selC.size?' · '+[...selC].map(c=>COORD[c][2]).join(', '):'')+(a.length>400?' (mostrando 400)':'');
- $('tb').innerHTML=a.slice(0,400).map((x,i)=>{const d=x.done?'Encerrado':x.age===null?'—':`${x.age} ${x.age===1?'dia':'dias'}`;const c=x.done?'g':x.age===null?'':x.age>19?'r':x.age>=16?'y':'g';return `<tr><td>${esc(x.os)}</td><td>${esc(x.un)}</td><td>${esc(x.reg)}</td><td>${esc(x.item)}</td><td>${esc(x.desc)}</td><td><span class="b s${x.st}">${STAT[x.st]}</span></td><td>${fd(x.ab)}</td><td class="${c}"><b>${d}</b></td><td><button class="cp" data-i="${i}" title="Copiar resumo de cobrança" aria-label="Copiar resumo de cobrança">📋</button></td></tr>`}).join('')}
+ $('tb').innerHTML=a.slice(0,400).map((x,i)=>{const d=x.done?'Encerrado':x.age===null?'—':`${x.age} ${x.age===1?'dia':'dias'}`;const c=x.done?'g':x.age===null?'':x.age>=11?'r':x.age>=6?'y':'g';const ageLabel=!x.done&&x.age!==null&&x.age>=11?`<span class="age-alert">⚠️ ${d}</span>`:`<b>${d}</b>`;return `<tr><td>${esc(x.os)}</td><td>${esc(x.un)}</td><td>${esc(x.reg)}</td><td>${esc(x.item)}</td><td>${esc(x.desc)}</td><td><span class="b s${x.st}">${STAT[x.st]}</span></td><td>${fd(x.ab)}</td><td class="${c}">${ageLabel}</td><td><button class="cp" data-i="${i}" title="Copiar resumo de cobrança" aria-label="Copiar resumo de cobrança">📋</button></td></tr>`}).join('')}
 /* ===== copiar resumo de cobrança + etiquetas de filtros ativos ===== */
 let LAST=[]; /* lista filtrada e ordenada que está na tabela */
 const unitTxt=u=>String(u||'').replace(/^(\d+)\s*-\s*/,'$1 ').replace(/,\s*[A-Za-z]{2}\s*$/,'').trim();
