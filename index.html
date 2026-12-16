@@ -117,14 +117,15 @@ td{font-size:13px}
 .tw{max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media (max-width:1250px){
  .workspace{grid-template-columns:220px minmax(0,1fr);gap:12px}
- .split{grid-template-columns:1fr}
- .rt{position:sticky;top:8px;order:-1}
+ .split{grid-template-columns:minmax(0,1fr) minmax(340px,40%)}
  .tw{max-height:55vh}
 }
 @media (max-width:850px){
  .workspace{grid-template-columns:1fr}
  .filters{position:static;max-height:none;overflow:visible}
  #flt .fg{grid-template-columns:1fr 1fr}
+ .split{grid-template-columns:1fr}
+ .rt{position:static;order:-1}
 }
 @media print{
  .workspace{display:block}
