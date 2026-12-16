@@ -99,8 +99,9 @@ td{font-size:13px}
 
 /* mapa ao lado da tabela (em telas estreitas o mapa vem acima) */
 .w{max-width:1480px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:start}
-.lt{min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:stretch}
+.lt{min-width:0;display:flex;flex-direction:column}
+.lt>.tw{flex:1;min-height:0;max-height:none;overflow:auto}
 .rt{position:sticky;top:12px;align-self:start;z-index:8}
 .rt>.card>div:first-child{flex-wrap:wrap}
 .split table{min-width:640px}
