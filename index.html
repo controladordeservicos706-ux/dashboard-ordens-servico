@@ -107,14 +107,15 @@ td{font-size:13px}
 #flt .bar{display:flex;flex-direction:column;margin:0 0 12px}
 #flt .bar input,#flt .bar select{width:100%;min-width:0}
 .maincontent{min-width:0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:start}
-.lt{min-width:0}
-.rt{position:sticky;top:12px;align-self:start;z-index:8}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:stretch}
+.lt{min-width:0;display:flex;flex-direction:column}
+.lt .tw{flex:1;min-height:0}
+.rt{position:sticky;top:12px;align-self:stretch;z-index:8}
 .rt>.card>div:first-child{flex-wrap:wrap}
 .split table{min-width:640px}
 /* Mantém o título da seção e o mapa visíveis; a rolagem longa fica na tabela */
 .sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 2px;margin-top:16px}
-.tw{max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.tw{flex:1;min-height:0;max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media (max-width:1250px){
  .workspace{grid-template-columns:220px minmax(0,1fr);gap:12px}
  .split{grid-template-columns:minmax(0,1fr) minmax(340px,40%)}
@@ -124,7 +125,9 @@ td{font-size:13px}
  .workspace{grid-template-columns:1fr}
  .filters{position:static;max-height:none;overflow:visible}
  #flt .fg{grid-template-columns:1fr 1fr}
- .split{grid-template-columns:1fr}
+ .split{grid-template-columns:1fr;align-items:start}
+ .lt{display:block}
+ .lt .tw{flex:none;max-height:55vh}
  .rt{position:static;order:-1}
 }
 @media print{
