@@ -504,7 +504,7 @@ function list(b){const qs=$('q').value.split(/[%,;|]/).map(t=>nz(t).trim()).filt
 let LAST=[]; /* lista filtrada e ordenada que está na tabela */
 const unitTxt=u=>String(u||'').replace(/^(\d+)\s*-\s*/,'$1 ').replace(/,\s*[A-Za-z]{2}\s*$/,'').trim();
 const sitTxt=x=>{const m=String(x.sit).match(/^Vencida \((\d+)d\)/);return m?`Vencida há ${m[1]}d`:x.sit};
-const lineOf=x=>['#'+x.os,`*${unitTxt(x.un)}*`,x.item||'',x.desc||''].join('\n');
+const lineOf=x=>['#'+x.os,`*${unitTxt(x.un)}*`,'',x.item||'',x.desc||''].join('\n');
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function manual(t){$('cpt').value=t;$('cpbox').classList.remove('hide');$('cpt').focus();$('cpt').select()}
 function copyText(t){const ok=()=>toast('Copiado ✓');
