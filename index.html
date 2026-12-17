@@ -206,7 +206,7 @@ td{font-size:13px}
     <div class="card tw"><table><thead><tr><th>OS</th><th>Unidade</th><th>Região</th><th>Item</th><th>Chamado</th><th>Status</th><th>Abertura</th><th>Dias em Aberto</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
     <div class="rt">
-<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div></div>
+<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mhome" type="button" title="Centralizar todos os chamados no mapa" style="padding:4px 10px;font-weight:700">◎ Centralizar</button><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div></div>
     </div></div>
       </main>
     </div>
@@ -446,6 +446,7 @@ function zoomAt(k,cx,cy){const s=svgEl();if(!s)return;const r=s.getBoundingClien
  mapVB=[x+fx*w-fx*nw,y+fy*h-fy*nh,nw,nh];drawMap()}
 const zoomC=k=>{const s=svgEl();if(!s)return;const r=s.getBoundingClientRect();zoomAt(k,r.left+r.width/2,r.top+r.height/2)};
 $('mzi').onclick=()=>zoomC(1.5);$('mzo').onclick=()=>zoomC(1/1.5);
+$('mhome').onclick=()=>{const pts=baseNoCity().filter(x=>x.city&&CITYCEN[x.city]).map(x=>CITYCEN[x.city]);if(!pts.length){mapVB=null;mapZ=0;drawMap();return}let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),pad=55,x=Math.min(...xs)-pad,y=Math.min(...ys)-pad,w=Math.max(...xs)-Math.min(...xs)+2*pad,h=Math.max(...ys)-Math.min(...ys)+2*pad;if(w<180){x-=(180-w)/2;w=180}if(h<180){y-=(180-h)/2;h=180}mapVB=[x,y,w,h];drawMap()};
 mv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.25:.8,e.clientX,e.clientY)},{passive:false});
 mv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragged=false;moved=0});
 mv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId),s=svgEl();if(!p||!s)return;
