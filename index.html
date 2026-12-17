@@ -340,11 +340,12 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 
 /* ===== BASE DA PLANILHA: persistência local entre atualizações ===== */
 const SHEET_DB='dashboard_os_local',SHEET_STORE='base';
+let userStartedLoad=false;
 function sheetOpen(){return new Promise((resolve,reject)=>{const q=indexedDB.open(SHEET_DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(SHEET_STORE))q.result.createObjectStore(SHEET_STORE)};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
 async function sheetSave(){try{const d=await sheetOpen();await new Promise((resolve,reject)=>{const t=d.transaction(SHEET_STORE,'readwrite');t.objectStore(SHEET_STORE).put({raw,heads,map},'latest');t.oncomplete=resolve;t.onerror=()=>reject(t.error)});d.close()}catch(e){console.warn('Não foi possível salvar a base neste navegador',e)}}
-async function sheetRestore(){try{const d=await sheetOpen(),v=await new Promise((resolve,reject)=>{const q=d.transaction(SHEET_STORE,'readonly').objectStore(SHEET_STORE).get('latest');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});d.close();if(!v||!Array.isArray(v.raw)||!v.raw.length)return;raw=v.raw;heads=v.heads||[];map=v.map||{};buildMap();build();$('drop').classList.add('hide');$('dash').classList.remove('hide');$('reset').classList.remove('hide')}catch(e){console.warn('Não foi possível recuperar a base salva',e)}}
-function load(file){const r=new FileReader();r.onload=e=>{
- try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:true});
+async function sheetRestore(){let d;try{d=await sheetOpen();const v=await new Promise((resolve,reject)=>{const q=d.transaction(SHEET_STORE,'readonly').objectStore(SHEET_STORE).get('latest');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});if(userStartedLoad||!v||!Array.isArray(v.raw)||!v.raw.length)return;raw=v.raw;heads=v.heads||[];map=v.map||{};buildMap();build();$('drop').classList.add('hide');$('dash').classList.remove('hide');$('reset').classList.remove('hide')}catch(e){console.warn('Não foi possível recuperar a base salva',e)}finally{if(d)try{d.close()}catch(e){}}}
+function load(file){if(!file)return;userStartedLoad=true;if(typeof XLSX==='undefined'){alert('O leitor de planilhas não carregou. Verifique sua conexão e atualize a página.');return}if(file.size>25*1024*1024){alert('A planilha ultrapassa o limite de 25 MB. Divida o arquivo e tente novamente.');return}if(!/\.(xlsx|xls|csv)$/i.test(file.name)){alert('Formato não suportado. Selecione um arquivo .xlsx, .xls ou .csv.');return}const r=new FileReader();r.onerror=()=>alert('Não foi possível abrir o arquivo. Tente novamente.');r.onload=e=>{
+ try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:true});if(!wb.SheetNames||!wb.SheetNames.length)throw new Error('Planilha sem abas');
   const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:true});
   let hi=aoa.findIndex(r=>r.some(c=>nz(c).trim()==='status'));if(hi<0)hi=0;
   const idx=[];heads=[];aoa[hi].forEach((h,i)=>{h=String(h).trim();if(h&&!heads.includes(h)){heads.push(h);idx.push(i)}});
@@ -470,7 +471,7 @@ function kpis(b){const o=b.filter(x=>!x.done);
  const IC={'Chamados':'📋','Em aberto':'📂','Em andamento':'⏳','Orçamento enviado':'🧾','Outros':'🔹','Encerrados':'✅','Fora do prazo (D+19)':'⚠️','Abertos +30 dias':'🕒'};
  $('kpis').innerHTML=c.map(([l,v,col],i)=>`<div class="card k${i===0?' hero':''}" style="--kc:${col}"><div class="ki">${IC[l]||'•'}</div><div class="kn">${v}</div><div class="kl">${l}</div></div>`).join('')}
 
-function draw(b){const css=getComputedStyle(document.documentElement),tx=css.getPropertyValue('--mu').trim(),gd=css.getPropertyValue('--bd').trim();
+function draw(b){if(typeof Chart==='undefined'){document.querySelectorAll('.ch .cv').forEach(el=>{el.textContent='Os gráficos não foram carregados. Atualize a página para tentar novamente.';el.style.color='var(--mu)';el.style.fontSize='12px'});return}const css=getComputedStyle(document.documentElement),tx=css.getPropertyValue('--mu').trim(),gd=css.getPropertyValue('--bd').trim();
  const col=v=>css.getPropertyValue(v.slice(4,-1)).trim();
  Object.values(charts).forEach(c=>c.destroy());
  const D=Chart.defaults;D.font.family='Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif';D.elements.bar.borderRadius=6;D.elements.bar.borderSkipped=false;D.elements.arc.borderWidth=3;D.elements.arc.borderRadius=6;D.elements.arc.borderColor=css.getPropertyValue('--card').trim();D.scale.border.display=false;
