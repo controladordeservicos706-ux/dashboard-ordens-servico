@@ -322,7 +322,8 @@ function region(u){const k=ukey(u);if(k in cfg.OV)return cfg.OV[k];const t=UNITS
 const focoNames=()=>FOCO.map(r=>cfg.RM[r]||r).filter(n=>cfg.RL.includes(n));
 let raw=[],heads=[],map={},items=[],charts={},UL=[],selS=new Set(),selR=new Set();
 function stat(v){const s=nz(v);
- if(/finaliz|execut|cancel|rejeit/.test(s))return 3;
+ if(/finaliz|execut|cancel/.test(s))return 3;
+ if(/rejeit/.test(s))return 0;
  if(/orcam/.test(s))return 2;
  if(/andamento|execucao|atendimento|iniciad|agendad|programad/.test(s))return 1;
  if(/abert|pendent|novo|nova|solicit|aguard/.test(s))return 0;return 4}
