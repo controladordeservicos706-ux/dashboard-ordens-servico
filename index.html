@@ -115,11 +115,11 @@ td{font-size:13px}
 .split table{min-width:640px}
 /* Mantém o título da seção e o mapa visíveis; a rolagem longa fica na tabela */
 .sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 2px;margin-top:16px}
-.tw{flex:1;min-height:0;max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.tw{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media (max-width:1250px){
  .workspace{grid-template-columns:220px minmax(0,1fr);gap:12px}
  .split{grid-template-columns:minmax(0,1fr) minmax(340px,40%)}
- .tw{max-height:55vh}
+ .tw{max-height:none}
 }
 @media (max-width:850px){
  .workspace{grid-template-columns:1fr}
