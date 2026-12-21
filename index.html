@@ -97,32 +97,40 @@ td{font-size:13px}
  .tw{overflow:visible}table{min-width:0;font-size:10px}thead{display:table-header-group}tr{break-inside:avoid}
 }
 
-/* mapa ao lado da tabela (em telas estreitas o mapa vem acima) */
-.w{max-width:1600px}
-.workspace{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+/* Distribuição otimizada: aproveitar a largura disponível sem comprometer telas menores */
+.w{width:100%;max-width:none;padding:12px 14px 26px}
+.workspace{display:grid;grid-template-columns:238px minmax(0,1fr);gap:12px;align-items:start}
 .filters{position:sticky;top:12px;align-self:start;min-width:0;max-height:calc(100vh - 24px);overflow:auto;scrollbar-gutter:stable}
-.filters .sec{margin-top:18px}
-#flt .fg{grid-template-columns:1fr;gap:14px}
+.filters .sec{margin-top:14px}
+#flt .fg{grid-template-columns:1fr;gap:12px}
 #flt .row{align-items:flex-start}
-#flt .bar{display:flex;flex-direction:column;margin:0 0 12px}
+#flt .bar{display:flex;flex-direction:column;margin:0 0 10px}
 #flt .bar input,#flt .bar select{width:100%;min-width:0}
 .maincontent{min-width:0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:stretch}
+.maincontent>.grid{gap:10px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.k{padding:17px 16px 15px}
+.charts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.ch{height:260px;padding:15px}
+.ch .cv{height:210px}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:12px;align-items:stretch}
 .lt{min-width:0;display:flex;flex-direction:column}
 .lt .tw{flex:1;min-height:0}
 .rt{position:sticky;top:12px;align-self:stretch;z-index:8}
 .rt>.card>div:first-child{flex-wrap:wrap}
 .split table{min-width:0;width:100%;table-layout:fixed}
-.split th,.split td{padding:8px 5px;font-size:11px;overflow-wrap:anywhere;word-break:normal}
+.split th,.split td{padding:8px 6px;font-size:11px;overflow-wrap:anywhere;word-break:normal}
 /* Mantém o título da seção e o mapa visíveis; a rolagem longa fica na tabela */
-.sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 2px;margin-top:16px}
-.tw{flex:1;min-height:0;max-height:calc(100vh - 245px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:7px 2px;margin-top:14px}
+.tw{flex:1;min-height:0;max-height:calc(100vh - 235px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 @media (max-width:1250px){
- .workspace{grid-template-columns:220px minmax(0,1fr);gap:12px}
- .split{grid-template-columns:minmax(0,1fr) minmax(340px,40%)}
+ .workspace{grid-template-columns:218px minmax(0,1fr);gap:10px}
+ .split{grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:10px}
  .tw{max-height:55vh}
+ .charts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 }
 @media (max-width:850px){
+ .w{padding:12px 10px 24px}
  .workspace{grid-template-columns:1fr}
  .filters{position:static;max-height:none;overflow:visible}
  #flt .fg{grid-template-columns:1fr 1fr}
@@ -130,6 +138,9 @@ td{font-size:13px}
  .lt{display:block}
  .lt .tw{flex:none;max-height:55vh}
  .rt{position:static;order:-1}
+ .charts{grid-template-columns:1fr}
+ .ch{height:250px}
+ .ch .cv{height:200px}
 }
 @media print{
  .workspace{display:block}
