@@ -112,7 +112,7 @@ td{font-size:13px}
 #flt .bar input,#flt .bar select{width:100%;min-width:0}
 .maincontent{min-width:0}
 .maincontent>.grid{gap:10px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;position:sticky;top:8px;z-index:10;padding:8px 0;background:var(--bg)}
 .k{padding:17px 16px 15px}
 .charts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .ch{height:260px;padding:15px}
@@ -152,7 +152,7 @@ td{font-size:13px}
  .split{grid-template-columns:1fr}
  .rt{position:static;order:-1}
  .tw{max-height:none;overflow:visible}
- .sec:has(+ .split){position:static}
+ .sec:has(+ .split){position:static}.kpis{position:static;padding:0;background:transparent}
 }
 
 /* copiar resumo + etiquetas de filtro */
