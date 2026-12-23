@@ -76,6 +76,11 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-web
 .chip.on b{background:rgba(255,255,255,.28)}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0}
 .k{position:relative;overflow:hidden;border-left:0;padding:16px 16px 14px}
+.k{width:100%;text-align:left;color:var(--tx);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.k:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:var(--sh)}
+.k.selected{outline:2px solid var(--ac);outline-offset:2px;background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.k.hero.selected{background:linear-gradient(135deg,var(--hd1),var(--hd2));box-shadow:0 0 0 3px color-mix(in srgb,var(--hd2) 35%,transparent)}
+
 .k::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--kc,var(--bd))}
 .ki{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;margin-bottom:8px;background:color-mix(in srgb,var(--kc,var(--mu)) 16%,transparent)}
 .kn{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
@@ -212,7 +217,7 @@ td{font-size:13px}
             <input id="q" type="search" placeholder="Buscar OS, unidade, item, chamado…">
             <select id="fp"></select>
           </div>
-      <div class="fg"><div><div class="lab">Status</div><div id="cs" class="row"></div></div><div><div class="lab">Região</div><div id="cr" class="row"></div></div></div>
+      <div class="fg"><div><div class="lab">Região</div><div id="cr" class="row"></div></div></div>
       <div class="row" style="justify-content:space-between;align-items:center"><div class="row" style="margin:0;gap:8px"><span class="mu" style="font-size:12px">Toque em um ou mais para filtrar</span><span id="tags" class="tags"></span></div><button id="clr" type="button">Limpar filtros</button></div>
       <details><summary>⚙️ Gerenciar unidades e regiões</summary>
         <div id="mgr">
@@ -455,6 +460,7 @@ function build(){const t=day(new Date());
  mgr();refresh()}
 
 /* ===== filtros em botões (vários ao mesmo tempo; nada marcado = todos) ===== */
+let selKpi=null;
 const sOk=x=>selS.size?selS.has(x.st):!x.done;
 const rOk=x=>!selR.size||selR.has(x.reg);
 /* gráficos clicáveis: selA = faixa de "tempo em aberto" escolhida no 3º gráfico */
@@ -470,14 +476,16 @@ const cOk=x=>!selC.size||selC.has(x.city);
 const ageOk=x=>selA===null||(!x.done&&ageB(x)===selA);
 const baseNoAge=()=>items.filter(x=>sOk(x)&&rOk(x)&&cOk(x));
 const baseNoCity=()=>items.filter(x=>sOk(x)&&rOk(x)&&ageOk(x));
-const base=()=>baseNoAge().filter(ageOk);
+const kpiOk=x=>!selKpi||({ 'Em aberto':x.st===0,'Em andamento':x.st===1,'Orçamento enviado':x.st===2,'Outros':x.st===4,'Encerrados':x.done,'Fora do prazo (D+19)':!x.done&&x.age!==null&&x.age>19,'Abertos +30 dias':!x.done&&x.age>30 }[selKpi]??true);
+const base=()=>baseNoAge().filter(x=>ageOk(x)&&kpiOk(x));
 function chips(){
- $('cs').innerHTML=[0,1,2,4,3].filter(i=>items.some(x=>x.st===i)).map(i=>`<button class="chip ${selS.has(i)?'on':''}" data-s="${i}">${STAT[i]} <b>${items.filter(x=>rOk(x)&&x.st===i).length}</b></button>`).join('');
  $('cr').innerHTML=[...cfg.RL,NC].filter(r=>r!==NC||items.some(x=>x.reg===NC)).map(r=>`<button class="chip ${selR.has(r)?'on':''}" data-r="${esc(r)}">${esc(r)} <b>${items.filter(x=>sOk(x)&&x.reg===r).length}</b></button>`).join('')}
 const tog=(S,v)=>S.has(v)?S.delete(v):S.add(v);
-$('flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
- if(b.dataset.s!==undefined)tog(selS,+b.dataset.s);else tog(selR,b.dataset.r);refresh()});
-$('clr').onclick=()=>{selS.clear();selR.clear();selA=null;selC.clear();$('q').value='';$('fp').value='';refresh()};
+$('flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tog(selR,b.dataset.r);refresh()});
+$('kpis').addEventListener('click',e=>{const b=e.target.closest('[data-kpi]');if(!b)return;const k=b.dataset.kpi;
+ if(k==='Chamados'){selKpi=null;selS.clear();selA=null}else{selKpi=selKpi===k?null:k;selS.clear();selA=null}
+ refresh()});
+$('clr').onclick=()=>{selS.clear();selR.clear();selA=null;selC.clear();selKpi=null;$('q').value='';$('fp').value='';refresh()};
 
 /* ===== gerenciar unidades e regiões ===== */
 function mgr(){$('regs').innerHTML=cfg.RL.map((r,i)=>`<div class="um"><input data-ri="${i}" value="${esc(r)}"><button data-rd="${i}" title="Excluir">✕</button></div>`).join('');units()}
@@ -550,7 +558,7 @@ function kpis(b){const o=b.filter(x=>!x.done);
  const ot=b.filter(x=>x.st===4).length;if(ot)c.splice(4,0,['Outros',ot,'var(--c5)']);
  if(selS.has(3))c.splice(4,0,['Encerrados',b.filter(x=>x.done).length,SCOL[3]]);
  const IC={'Chamados':'📋','Em aberto':'📂','Em andamento':'⏳','Orçamento enviado':'🧾','Outros':'🔹','Encerrados':'✅','Fora do prazo (D+19)':'⚠️','Abertos +30 dias':'🕒'};
- $('kpis').innerHTML=c.map(([l,v,col],i)=>`<div class="card k${i===0?' hero':''}" style="--kc:${col}"><div class="ki">${IC[l]||'•'}</div><div class="kn">${v}</div><div class="kl">${l}</div></div>`).join('')}
+ $('kpis').innerHTML=c.map(([l,v,col],i)=>`<button type="button" class="card k${i===0?' hero':''}${selKpi===l?' selected':''}" data-kpi="${esc(l)}" aria-pressed="${selKpi===l}" style="--kc:${col}"><div class="ki">${IC[l]||'•'}</div><div class="kn">${v}</div><div class="kl">${l}</div></button>`).join('')}
 
 function draw(b){if(typeof Chart==='undefined'){document.querySelectorAll('.ch .cv').forEach(el=>{el.textContent='Os gráficos não foram carregados. Atualize a página para tentar novamente.';el.style.color='var(--mu)';el.style.fontSize='12px'});return}const css=getComputedStyle(document.documentElement),tx=css.getPropertyValue('--mu').trim(),gd=css.getPropertyValue('--bd').trim();
  const col=v=>css.getPropertyValue(v.slice(4,-1)).trim();
