@@ -477,7 +477,8 @@ const ageOk=x=>selA===null||(!x.done&&ageB(x)===selA);
 const baseNoAge=()=>items.filter(x=>sOk(x)&&rOk(x)&&cOk(x));
 const baseNoCity=()=>items.filter(x=>sOk(x)&&rOk(x)&&ageOk(x));
 const kpiOk=x=>!selKpi||({ 'Em aberto':x.st===0,'Em andamento':x.st===1,'Orçamento enviado':x.st===2,'Outros':x.st===4,'Encerrados':x.done,'Fora do prazo (D+19)':!x.done&&x.age!==null&&x.age>19,'Abertos +30 dias':!x.done&&x.age>30 }[selKpi]??true);
-const base=()=>baseNoAge().filter(x=>ageOk(x)&&kpiOk(x));
+const baseNoKpi=()=>baseNoAge().filter(ageOk);
+const base=()=>baseNoKpi().filter(kpiOk);
 function chips(){
  $('cr').innerHTML=[...cfg.RL,NC].filter(r=>r!==NC||items.some(x=>x.reg===NC)).map(r=>`<button class="chip ${selR.has(r)?'on':''}" data-r="${esc(r)}">${esc(r)} <b>${items.filter(x=>sOk(x)&&x.reg===r).length}</b></button>`).join('')}
 const tog=(S,v)=>S.has(v)?S.delete(v):S.add(v);
@@ -551,7 +552,7 @@ try{const t=localStorage.getItem('os_theme');if(t)document.documentElement.setAt
 $('theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('os_theme',t)}catch(e){}syncTheme();if(items.length)refresh()};
 syncTheme();
 function stamp(){const e=document.getElementById('gen');if(e)e.textContent='gerado em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
-function refresh(){stamp();tagsUI();chips();const b=base();kpis(b);drawMap();draw(b);list(b)}
+function refresh(){stamp();tagsUI();chips();const b=base();kpis(baseNoKpi());drawMap();draw(b);list(b)}
 function kpis(b){const o=b.filter(x=>!x.done);
  const c=[['Chamados',b.length,'var(--tx)'],...[0,1,2].map(i=>[STAT[i],b.filter(x=>x.st===i).length,SCOL[i]]),
  ['Fora do prazo (D+19)',o.filter(x=>x.age!==null&&x.age>19).length,'var(--red)'],['Abertos +30 dias',o.filter(x=>x.age>30).length,'var(--red)']];
