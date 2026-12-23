@@ -123,7 +123,7 @@ td{font-size:13px}
 .rt{position:sticky;top:12px;align-self:stretch;z-index:8}
 .rt>.card>div:first-child{flex-wrap:wrap}
 .split table{min-width:0;width:100%;table-layout:fixed}
-.split th,.split td{padding:8px 6px;font-size:11px;overflow-wrap:anywhere;word-break:normal}
+.split th,.split td{padding:8px 6px;font-size:11px;overflow-wrap:anywhere;word-break:normal} .tsort{border:0;background:transparent;padding:2px 3px;font:inherit;font-weight:700;color:inherit;white-space:nowrap}.tfilters th{top:36px;background:var(--card);padding:4px}.tfilter{width:100%;min-width:48px;padding:5px 6px;font-size:11px;border-radius:7px}.tfilters th:last-child{text-align:center}
 /* Mantém o título da seção e o mapa visíveis; a rolagem longa fica na tabela */
 .sec:has(+ .split){position:sticky;top:0;z-index:9;background:var(--bg);padding:7px 2px;margin-top:14px}
 .tw{flex:1;min-height:0;max-height:calc(100vh - 170px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
@@ -223,7 +223,7 @@ td{font-size:13px}
     <div class="sec">Chamados e localização</div>
     <div class="split"><div class="lt">
     <div class="row" style="justify-content:space-between;align-items:center;margin:0"><div class="mu" id="cnt"></div><button id="cpall" type="button" title="Copiar a lista filtrada para cobrança">📋 Copiar lista</button></div>
-    <div class="card tw"><table><thead><tr><th>OS</th><th>Unidade</th><th>Região</th><th>Item</th><th>Chamado</th><th>Status</th><th>Abertura</th><th>Dias em Aberto</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="card tw"><table><thead><tr><th><button type="button" class="tsort" data-sort="0" title="Ordenar por OS">OS ↕</button></th><th><button type="button" class="tsort" data-sort="1" title="Ordenar por Unidade">Unidade ↕</button></th><th><button type="button" class="tsort" data-sort="2" title="Ordenar por Região">Região ↕</button></th><th><button type="button" class="tsort" data-sort="3" title="Ordenar por Item">Item ↕</button></th><th><button type="button" class="tsort" data-sort="4" title="Ordenar por Chamado">Chamado ↕</button></th><th><button type="button" class="tsort" data-sort="5" title="Ordenar por Status">Status ↕</button></th><th><button type="button" class="tsort" data-sort="6" title="Ordenar por Abertura">Abertura ↕</button></th><th><button type="button" class="tsort" data-sort="7" title="Ordenar por Dias em Aberto">Dias em Aberto ↕</button></th><th></th></tr><tr class="tfilters"><th><input class="tfilter" data-filter="0" aria-label="Filtrar OS" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="1" aria-label="Filtrar Unidade" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="2" aria-label="Filtrar Região" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="3" aria-label="Filtrar Item" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="4" aria-label="Filtrar Chamado" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="5" aria-label="Filtrar Status" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="6" aria-label="Filtrar Abertura" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="7" aria-label="Filtrar Dias em Aberto" placeholder="Filtrar…" /></th><th><button type="button" id="tclear" title="Limpar filtros da tabela">✕</button></th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
     <div class="rt">
 <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mhome" type="button" title="Centralizar todos os chamados no mapa" style="padding:4px 10px;font-weight:700">◎ Centralizar</button><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div></div>
@@ -504,18 +504,26 @@ function draw(b){if(typeof Chart==='undefined'){document.querySelectorAll('.ch .
  const bk=[o.filter(x=>x.age<=7).length,o.filter(x=>x.age>7&&x.age<=15).length,o.filter(x=>x.age>15&&x.age<=30).length,o.filter(x=>x.age>30).length];
  charts.c=new Chart($('c3'),{type:'bar',data:{labels:['até 7d','8–15d','16–30d','+30d'],datasets:[{data:bk,backgroundColor:['--grn','--yel','--yel','--red'].map(v=>css.getPropertyValue(v).trim())}]},options:{onHover:hov,onClick:(e,el)=>{if(!el.length)return;selA=selA===el[0].index?null:el[0].index;refresh()},maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tx},grid:{display:false}},y:{ticks:{color:tx,precision:0},grid:{color:gd}}}}})}
 
-function list(b){const qs=$('q').value.split(/[%,;|]/).map(t=>nz(t).trim()).filter(Boolean),fp=$('fp').value; /* vários termos separados por , % ; | = mostra quem bater com qualquer um */
+let tableFilters={},tableSort={col:1,dir:1};
+function tableValue(x,i){return [x.os,x.un,x.reg,x.item,x.desc,STAT[x.st],fd(x.ab),x.done?'Encerrado':x.age===null?'':String(x.age)][i]??''}
+function list(b){const qs=$('q').value.split(/[%,;|]/).map(t=>nz(t).trim()).filter(Boolean),fp=$('fp').value;
  let a=b.filter(x=>{
   if(fp==='Vencidas'&&!(!x.done&&x.n!==null&&x.n<0))return false;
   if(fp==='Vencem hoje / 7 dias'&&!(!x.done&&x.n!==null&&x.n>=0&&x.n<=7))return false;
   if(fp==='Sem prazo'&&!(!x.done&&x.n===null))return false;
   if(fp==='Aguardando retorno'&&x.st!==2)return false;
   if(fp==='Abertas há mais de 30 dias'&&!(!x.done&&x.age>30))return false;
-  return !qs.length||(h=>qs.some(t=>h.includes(t)))(nz([x.os,x.un,x.item,x.desc].join(' ')))});
- a.sort((x,y)=>nm(x.un).localeCompare(nm(y.un),'pt',{numeric:true})||((x.ab?x.ab.getTime():9e15)-(y.ab?y.ab.getTime():9e15)));
+  if(qs.length&&!(h=>qs.some(t=>h.includes(t)))(nz([x.os,x.un,x.item,x.desc].join(' '))))return false;
+  return Object.entries(tableFilters).every(([i,v])=>nz(tableValue(x,+i)).toLocaleLowerCase('pt-BR').includes(v.toLocaleLowerCase('pt-BR')))
+ });
+ a.sort((x,y)=>{const i=tableSort.col,va=tableValue(x,i),vb=tableValue(y,i);let c=i===6?((x.ab?.getTime()||0)-(y.ab?.getTime()||0)):i===7?((x.age??-1)-(y.age??-1)):String(va).localeCompare(String(vb),'pt',{numeric:true,sensitivity:'base'});return c*tableSort.dir});
  LAST=a;
  $('cnt').textContent=`${a.length} chamado${a.length!==1?'s':''}`+(selA!==null?' · aberto há '+AGE[selA]:'')+(selC.size?' · '+[...selC].map(c=>COORD[c][2]).join(', '):'')+(a.length>400?' (mostrando 400)':'');
  $('tb').innerHTML=a.slice(0,400).map((x,i)=>{const d=x.done?'Encerrado':x.age===null?'—':`${x.age} ${x.age===1?'dia':'dias'}`;const c=x.done?'g':x.age===null?'':x.age>=11?'r':x.age>=6?'y':'g';const ageLabel=!x.done&&x.age!==null&&x.age>=11?`<span class="age-alert">⚠️ ${d}</span>`:`<b>${d}</b>`;return `<tr><td>${esc(x.os)}</td><td>${esc(x.un)}</td><td>${esc(x.reg)}</td><td>${esc(x.item)}</td><td>${esc(x.desc)}</td><td><span class="b s${x.st}">${[0,1].includes(x.st)?STAT[x.st].replace(" ","<br>"):STAT[x.st]}</span></td><td>${fd(x.ab)}</td><td class="${c}">${ageLabel}</td><td><button class="cp" data-i="${i}" title="Copiar resumo de cobrança" aria-label="Copiar resumo de cobrança">📋</button></td></tr>`}).join('')}
+/* Filtros e ordenação independentes na tabela */
+$('tb').closest('table').querySelector('thead').addEventListener('input',e=>{const f=e.target.closest('[data-filter]');if(!f)return;tableFilters[f.dataset.filter]=f.value.trim();list(base())});
+$('tb').closest('table').querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;const i=+b.dataset.sort;tableSort={col:i,dir:tableSort.col===i?-tableSort.dir:1};$('tb').closest('table').querySelectorAll('[data-sort]').forEach(x=>x.textContent=x.textContent.replace(/[↑↓↕]/g,'').trim()+' '+(x===b?(tableSort.dir===1?'↑':'↓'):'↕'));list(base())});
+$('tclear').onclick=()=>{tableFilters={};document.querySelectorAll('.tfilter').forEach(x=>x.value='');list(base())};
 /* ===== copiar resumo de cobrança + etiquetas de filtros ativos ===== */
 let LAST=[]; /* lista filtrada e ordenada que está na tabela */
 const unitTxt=u=>String(u||'').replace(/^(\d+)\s*-\s*/,'$1 ').replace(/,\s*[A-Za-z]{2}\s*$/,'').trim();
