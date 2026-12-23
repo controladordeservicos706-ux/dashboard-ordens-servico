@@ -155,6 +155,26 @@ td{font-size:13px}
  .sec:has(+ .split){position:static}.kpis{position:static;padding:0;background:transparent}
 }
 
+/* Relógio e calendário independentes dos filtros da planilha */
+.date-tools{display:grid;gap:12px;margin-top:14px}
+.clock-panel,.calendar-panel{border:1px solid var(--bd);border-radius:13px;padding:13px;background:linear-gradient(145deg,color-mix(in srgb,var(--hd1) 7%,var(--card)),var(--card))}
+.clock-panel{text-align:center}
+.date-tools-label{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--mu)}
+.live-clock{font-size:clamp(27px,4vw,34px);font-weight:800;letter-spacing:.045em;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--hd2)}
+.clock-zone{font-size:10px;color:var(--mu)}
+.calendar-head{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;text-align:center;margin-bottom:10px}
+.calendar-head strong{font-size:13px;text-transform:capitalize;color:var(--tx)}
+.calendar-head button{padding:3px 0;border:0;background:color-mix(in srgb,var(--hd2) 10%,var(--card));color:var(--hd2);font-size:22px;line-height:1.2;border-radius:8px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.calendar-week{margin-bottom:5px}
+.calendar-week span{font-size:9px;font-weight:800;color:var(--mu);padding:4px 0}
+.calendar-day{display:grid;place-items:center;aspect-ratio:1;min-width:0;border-radius:8px;font-size:11px;color:var(--tx);font-variant-numeric:tabular-nums}
+.calendar-day.empty{visibility:hidden}
+.calendar-day.today{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;font-weight:800;box-shadow:0 2px 7px rgba(20,40,110,.25)}
+.calendar-foot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;font-size:10px;color:var(--mu)}
+.today-dot{width:8px;height:8px;border-radius:50%;background:var(--hd2)}
+@media print{.date-tools{display:none!important}}
+
 /* copiar resumo + etiquetas de filtro */
 .tags{display:inline-flex;gap:6px;flex-wrap:wrap}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 11px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-size:12px;font-weight:600}
@@ -208,6 +228,25 @@ td{font-size:13px}
         <div id="map" class="grid map"></div>
         <button id="apply" class="p" style="margin-top:10px">Aplicar</button>
       </details>
+          <section class="date-tools" aria-label="Relógio e calendário">
+            <div class="clock-panel">
+              <div class="date-tools-label">HORA ATUAL</div>
+              <div id="liveClock" class="live-clock" aria-live="off">--:--:--</div>
+              <div class="clock-zone">Horário de Brasília</div>
+            </div>
+            <div class="calendar-panel">
+              <div class="calendar-head">
+                <button id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+                <strong id="calMonth"></strong>
+                <button id="calNext" type="button" aria-label="Próximo mês">›</button>
+              </div>
+              <div class="calendar-grid calendar-week" aria-hidden="true">
+                <span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span>
+              </div>
+              <div id="calendarDays" class="calendar-grid" role="grid" aria-label="Dias do mês"></div>
+              <div class="calendar-foot"><span class="today-dot"></span> Hoje</div>
+            </div>
+          </section>
         </div>
       </aside>
       <main class="maincontent">
@@ -236,6 +275,26 @@ td{font-size:13px}
 <div id="cpbox" class="card hide"><div class="lab">Selecione o texto e copie</div><textarea id="cpt" readonly rows="6"></textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button id="cpx" type="button">Fechar</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
+
+/* Relógio local e calendário visual; não participam do processamento dos chamados. */
+const clockEl=$('liveClock');
+function updateClock(){if(clockEl)clockEl.textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Bahia',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())}
+updateClock();setInterval(updateClock,1000);
+let calendarView=new Date();calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth(),1);
+function renderCalendar(){
+ const now=new Date(),year=calendarView.getFullYear(),month=calendarView.getMonth();
+ $('calMonth').textContent=calendarView.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const first=new Date(year,month,1),offset=(first.getDay()+6)%7,total=new Date(year,month+1,0).getDate();
+ const today=now.getFullYear()===year&&now.getMonth()===month?now.getDate():-1;
+ let html='';
+ for(let i=0;i<offset;i++)html+='<span class="calendar-day empty" aria-hidden="true"></span>';
+ for(let d=1;d<=total;d++)html+=`<span class="calendar-day ${d===today?'today':''}" ${d===today?'aria-current="date"':''} role="gridcell">${d}</span>`;
+ $('calendarDays').innerHTML=html;
+}
+$('calPrev').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()-1,1);renderCalendar()});
+$('calNext').addEventListener('click',()=>{calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()+1,1);renderCalendar()});
+renderCalendar();
+
 /* ===== 1) COLUNAS: nome que o sistema procura no cabeçalho da planilha ===== */
 const FIELDS=[['os','Nº da OS',/^#$|^os$|ordem|numero|n[ºo°]\b/],['unidade','Unidade',/unidade|agencia|local|filial|cliente/],['item','Item / serviço',/^item|servico|tipo|categoria/],['desc','Chamado (descrição)',/chamado|descri|assunto|problema/],['status','Status',/status|situacao/],['abertura','Abertura',/abertura|criac|emiss|^data/],['prazo','Prazo',/prazo|vencim|limite|previs|sla/]];
 /* ===== 2) STATUS: o 4º é "Encerrado" (finalizado, executado, cancelado) ===== */
