@@ -131,14 +131,22 @@ td{font-size:13px}
 .map-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .map-legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
 .lg-green{background:var(--grn)}.lg-yellow{background:var(--yel)}.lg-red{background:var(--red)}.lg-blue{background:var(--c1)}
-.map-card:fullscreen,.map-card.map-fallback-full{position:fixed;inset:0;z-index:99999;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0!important;border:0;border-radius:0;padding:14px 18px;background:var(--bg);overflow:hidden}
-.map-card:fullscreen{display:flex;flex-direction:column}
-.map-card:fullscreen #mapv,.map-card.map-fallback-full #mapv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.map-card:fullscreen #mapv svg,.map-card.map-fallback-full #mapv svg{width:auto!important;height:100%;max-width:100%!important;max-height:100%;margin:auto}
-.map-card:fullscreen .map-legend,.map-card.map-fallback-full .map-legend{flex-shrink:0;padding:14px 8px 8px;font-size:13px;background:var(--card);border-radius:12px}
-.map-card:fullscreen .map-head{flex-shrink:0}
-.map-card:fullscreen #mapnote{flex-shrink:0}
-@media(max-width:700px){.map-card:fullscreen,.map-card.map-fallback-full{padding:8px}.map-card:fullscreen .map-legend,.map-card.map-fallback-full .map-legend{gap:8px 12px;font-size:10px}}
+.workspace:fullscreen,.workspace.map-fallback-full{position:fixed;inset:0;z-index:99999;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0!important;padding:12px;gap:12px;background:var(--bg);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.workspace:fullscreen>.filters,.workspace.map-fallback-full>.filters{display:none;position:relative;top:auto;max-height:none;height:100%;overflow:auto}
+.workspace:fullscreen>.maincontent,.workspace.map-fallback-full>.maincontent{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.workspace:fullscreen>.maincontent>:not(.split),.workspace.map-fallback-full>.maincontent>:not(.split){display:none!important}
+.workspace:fullscreen .split,.workspace.map-fallback-full .split{display:block;flex:1;min-height:0;overflow:hidden}
+.workspace:fullscreen .lt,.workspace.map-fallback-full .lt{display:none!important}
+.workspace:fullscreen .rt,.workspace.map-fallback-full .rt{position:static;height:100%;min-height:0}
+.workspace:fullscreen .rt>.card,.workspace.map-fallback-full .rt>.card{height:100%;padding:12px 16px;display:flex;flex-direction:column}
+.workspace:fullscreen #mapv,.workspace.map-fallback-full #mapv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.workspace:fullscreen #mapv svg,.workspace.map-fallback-full #mapv svg{width:auto!important;height:100%;max-width:100%!important;max-height:100%;margin:auto}
+.workspace:fullscreen .map-legend,.workspace.map-fallback-full .map-legend{flex-shrink:0;padding:14px 8px 8px;font-size:13px;background:var(--card);border-radius:12px}
+.workspace:fullscreen .map-head,.workspace:fullscreen #mapnote,.workspace.map-fallback-full .map-head,.workspace.map-fallback-full #mapnote{flex-shrink:0}
+.workspace:fullscreen.map-filters-open,.workspace.map-fallback-full.map-filters-open{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}
+.workspace:fullscreen.map-filters-open>.filters,.workspace.map-fallback-full.map-filters-open>.filters{display:block}
+.workspace:fullscreen.map-filters-open>.maincontent,.workspace.map-fallback-full.map-filters-open>.maincontent{min-width:0}
+@media(max-width:700px){.workspace:fullscreen,.workspace.map-fallback-full{padding:6px;gap:6px}.workspace:fullscreen.map-filters-open,.workspace.map-fallback-full.map-filters-open{grid-template-columns:minmax(150px,38vw) minmax(0,1fr)}.workspace:fullscreen .rt>.card,.workspace.map-fallback-full .rt>.card{padding:8px}.workspace:fullscreen .map-legend,.workspace.map-fallback-full .map-legend{gap:8px 12px;font-size:10px}}
 
 .rt>.card>div:first-child{flex-wrap:wrap}
 .split table{min-width:0;width:100%;table-layout:fixed}
@@ -284,7 +292,7 @@ td{font-size:13px}
     <div class="card tw"><table><thead><tr><th><button type="button" class="tsort" data-sort="0" title="Ordenar por OS">OS ↕</button></th><th><button type="button" class="tsort" data-sort="1" title="Ordenar por Unidade">Unidade ↕</button></th><th><button type="button" class="tsort" data-sort="2" title="Ordenar por Região">Região ↕</button></th><th><button type="button" class="tsort" data-sort="3" title="Ordenar por Item">Item ↕</button></th><th><button type="button" class="tsort" data-sort="4" title="Ordenar por Chamado">Chamado ↕</button></th><th><button type="button" class="tsort" data-sort="5" title="Ordenar por Status">Status ↕</button></th><th><button type="button" class="tsort" data-sort="6" title="Ordenar por Abertura">Abertura ↕</button></th><th><button type="button" class="tsort" data-sort="7" title="Ordenar por Dias em Aberto">Dias em Aberto ↕</button></th><th></th></tr><tr class="tfilters"><th><input class="tfilter" data-filter="0" aria-label="Filtrar OS" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="1" aria-label="Filtrar Unidade" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="2" aria-label="Filtrar Região" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="3" aria-label="Filtrar Item" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="4" aria-label="Filtrar Chamado" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="5" aria-label="Filtrar Status" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="6" aria-label="Filtrar Abertura" placeholder="Filtrar…" /></th><th><input class="tfilter" data-filter="7" aria-label="Filtrar Dias em Aberto" placeholder="Filtrar…" /></th><th><button type="button" id="tclear" title="Limpar filtros da tabela">✕</button></th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
     <div class="rt">
-<div class="card map-card" id="mapCard" style="margin:0"><div class="map-head" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mapFull" type="button" title="Abrir mapa em tela cheia" style="padding:4px 10px;font-weight:700">⛶ Tela cheia</button><button id="mhome" type="button" title="Centralizar todos os chamados no mapa" style="padding:4px 10px;font-weight:700">◎ Centralizar</button><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div><div class="map-legend" aria-label="Legenda das cores do mapa"><span><i class="lg-green"></i> 1 a 5 dias</span><span><i class="lg-yellow"></i> 6 a 10 dias</span><span><i class="lg-red"></i> 11 dias ou mais</span><span><i class="lg-blue"></i> Sem data de abertura</span></div></div>
+<div class="card map-card" id="mapCard" style="margin:0"><div class="map-head" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div><b>🗺️ Mapa dos chamados pendentes</b><div class="mu" style="font-size:12px">Toque em uma ou mais cidades para filtrar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="mapFiltersBtn" type="button" title="Mostrar filtros ao lado do mapa" aria-pressed="false" style="padding:4px 10px;font-weight:700">☷ Filtros</button><button id="mapFull" type="button" title="Abrir mapa em tela cheia" style="padding:4px 10px;font-weight:700">⛶ Tela cheia</button><button id="mhome" type="button" title="Centralizar todos os chamados no mapa" style="padding:4px 10px;font-weight:700">◎ Centralizar</button><button id="mzo" type="button" title="Diminuir" style="padding:4px 12px;font-weight:700">−</button><button id="mzi" type="button" title="Aumentar" style="padding:4px 12px;font-weight:700">+</button></div></div><div id="mapv"></div><div id="mapnote" class="mu" style="font-size:12px;margin-top:6px"></div><div class="map-legend" aria-label="Legenda das cores do mapa"><span><i class="lg-green"></i> 1 a 5 dias</span><span><i class="lg-yellow"></i> 6 a 10 dias</span><span><i class="lg-red"></i> 11 dias ou mais</span><span><i class="lg-blue"></i> Sem data de abertura</span></div></div>
     </div></div>
       </main>
     </div>
@@ -548,14 +556,16 @@ function zoomAt(k,cx,cy){const s=svgEl();if(!s)return;const r=s.getBoundingClien
  mapVB=[x+fx*w-fx*nw,y+fy*h-fy*nh,nw,nh];drawMap()}
 const zoomC=k=>{const s=svgEl();if(!s)return;const r=s.getBoundingClientRect();zoomAt(k,r.left+r.width/2,r.top+r.height/2)};
 $('mzi').onclick=()=>zoomC(1.5);$('mzo').onclick=()=>zoomC(1/1.5);
-const mapCard=$('mapCard'),mapFullBtn=$('mapFull');
-function syncMapFull(){const active=document.fullscreenElement===mapCard||mapCard.classList.contains('map-fallback-full');mapFullBtn.textContent=active?'✕ Sair da tela cheia':'⛶ Tela cheia';mapFullBtn.title=active?'Fechar tela cheia':'Abrir mapa em tela cheia';if(active)requestAnimationFrame(()=>drawMap())}
+const workspace=$('mapCard').closest('.workspace'),mapFullBtn=$('mapFull'),mapFiltersBtn=$('mapFiltersBtn');
+function syncMapFull(){const active=document.fullscreenElement===workspace||workspace.classList.contains('map-fallback-full');mapFullBtn.textContent=active?'✕ Sair da tela cheia':'⛶ Tela cheia';mapFullBtn.title=active?'Fechar tela cheia':'Abrir mapa em tela cheia';mapFiltersBtn.hidden=!active;mapFiltersBtn.textContent=workspace.classList.contains('map-filters-open')?'☷ Ocultar filtros':'☷ Mostrar filtros';mapFiltersBtn.setAttribute('aria-pressed',String(workspace.classList.contains('map-filters-open')));if(active)requestAnimationFrame(()=>drawMap())}
+mapFiltersBtn.addEventListener('click',()=>{workspace.classList.toggle('map-filters-open');syncMapFull();requestAnimationFrame(()=>drawMap())});
 mapFullBtn.addEventListener('click',async()=>{try{
- if(document.fullscreenElement===mapCard){await document.exitFullscreen();return}
- if(mapCard.classList.contains('map-fallback-full')){mapCard.classList.remove('map-fallback-full');syncMapFull();return}
- if(mapCard.requestFullscreen)await mapCard.requestFullscreen();else{mapCard.classList.add('map-fallback-full');syncMapFull()}
-}catch(e){mapCard.classList.add('map-fallback-full');syncMapFull()}});
+ if(document.fullscreenElement===workspace){await document.exitFullscreen();return}
+ if(workspace.classList.contains('map-fallback-full')){workspace.classList.remove('map-fallback-full','map-filters-open');syncMapFull();return}
+ if(workspace.requestFullscreen)await workspace.requestFullscreen();else{workspace.classList.add('map-fallback-full');syncMapFull()}
+}catch(e){workspace.classList.add('map-fallback-full');syncMapFull()}});
 document.addEventListener('fullscreenchange',syncMapFull);
+mapFiltersBtn.hidden=true;
 $('mhome').onclick=()=>{const pts=baseNoCity().filter(x=>x.city&&CITYCEN[x.city]).map(x=>CITYCEN[x.city]);if(!pts.length){mapVB=null;mapZ=0;drawMap();return}let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),pad=55,x=Math.min(...xs)-pad,y=Math.min(...ys)-pad,w=Math.max(...xs)-Math.min(...xs)+2*pad,h=Math.max(...ys)-Math.min(...ys)+2*pad;if(w<180){x-=(180-w)/2;w=180}if(h<180){y-=(180-h)/2;h=180}mapVB=[x,y,w,h];drawMap()};
 mv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.25:.8,e.clientX,e.clientY)},{passive:false});
 mv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);dragged=false;moved=0});
