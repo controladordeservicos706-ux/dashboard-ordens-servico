@@ -650,39 +650,46 @@ const MUN={"2900108":"M298.0,314.3 300.5,316.6 300.5,317.8 304.5,321.2 305.1,319
 /* Recupera automaticamente a última planilha carregada neste navegador. */
 sheetRestore();
 
-/* ===== Integração local com a extensão Conector SIALF (somente leitura) ===== */
-window.addEventListener('message', async (ev) => {
-  const msg = ev.data;
-  if (ev.source !== window || !msg || msg.source !== 'CONECTOR_SIALF_READONLY' || msg.type !== 'SYNC_DATA') return;
-  if (!Array.isArray(msg.rows) || !msg.rows.length) {
-    alert('O SIALF não retornou chamados para importar.');
-    return;
-  }
+/* ===== Integração SIALF: dados publicados no mesmo repositório GitHub ===== */
+function importarDadosSialf(msg, origem='extensão') {
+  if (!msg || !Array.isArray(msg.rows) || !msg.rows.length) return false;
   userStartedLoad = true;
   heads = ['Nº da OS','Unidade','Item / serviço','Chamado (descrição)','Status','Abertura','Prazo','Contrato','Valor'];
   raw = msg.rows.map(x => ({
-    'Nº da OS': x.numero || '',
-    'Unidade': x.unidade || '',
-    'Item / serviço': x.item || '',
-    'Chamado (descrição)': x.descricao || '',
-    'Status': x.status || '',
-    'Abertura': x.abertura || '',
-    'Prazo': x.prazo || '',
-    'Contrato': x.contrato || '',
-    'Valor': x.valor || ''
+    'Nº da OS': x.numero || '', 'Unidade': x.unidade || '',
+    'Item / serviço': x.item || '', 'Chamado (descrição)': x.descricao || '',
+    'Status': x.status || '', 'Abertura': x.abertura || '',
+    'Prazo': x.prazo || '', 'Contrato': x.contrato || '', 'Valor': x.valor || ''
   }));
   map = {os:'Nº da OS',unidade:'Unidade',item:'Item / serviço',desc:'Chamado (descrição)',status:'Status',abertura:'Abertura',prazo:'Prazo'};
-  buildMap();
-  build();
-  await sheetSave();
-  $('drop').classList.add('hide');
-  $('dash').classList.remove('hide');
-  $('reset').classList.remove('hide');
-  const stamp = new Date().toLocaleString('pt-BR');
+  buildMap(); build(); sheetSave();
+  $('drop').classList.add('hide'); $('dash').classList.remove('hide'); $('reset').classList.remove('hide');
+  const stamp = msg.at ? new Date(msg.at).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
   const syncLabel = document.getElementById('sialfSyncStatus');
-  if (syncLabel) syncLabel.textContent = `SIALF atualizado em ${stamp} · ${raw.length} chamados`;
-  alert(`Importação concluída: ${raw.length} chamados recebidos do SIALF.`);
+  if (syncLabel) syncLabel.textContent = `SIALF atualizado em ${stamp} · ${raw.length} chamados (GitHub)`;
+  return true;
+}
+
+// Mantém compatibilidade com a ponte local, caso a extensão antiga ainda esteja instalada.
+window.addEventListener('message', ev => {
+  const msg = ev.data;
+  if (ev.source === window && msg?.source === 'CONECTOR_SIALF_READONLY' && msg.type === 'SYNC_DATA') {
+    if (importarDadosSialf(msg)) alert(`Importação concluída: ${msg.rows.length} chamados recebidos do SIALF.`);
+  }
 });
+
+// Busca o JSON publicado pela extensão no mesmo repositório do GitHub Pages.
+(async function carregarSialfPublicado(){
+  try {
+    const r = await fetch('./sialf-data.json?at=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) return;
+    const data = await r.json();
+    if (Array.isArray(data.rows) && data.rows.length) importarDadosSialf(data, 'GitHub');
+  } catch (e) {
+    const syncLabel = document.getElementById('sialfSyncStatus');
+    if (syncLabel) syncLabel.textContent = 'Não foi possível consultar os dados publicados do SIALF.';
+  }
+})();
 </script>
 </body>
 </html>
