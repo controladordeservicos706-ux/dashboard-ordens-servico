@@ -1,8 +1,20 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T13:09:52.719Z",
-  "total": 97,
+  "at": "2026-12-30T13:33:22.996Z",
+  "total": 98,
   "rows": [
+    {
+      "numero": "4353030",
+      "contrato": "01801/2023",
+      "item": "PORTA COMUM",
+      "descricao": "Porta da tesouraria está ficando aberta. O ímã que fica na parte superior da porta não está magnet",
+      "status": "Aberto",
+      "unidade": "0069 - ILHEUS, BA",
+      "abertura": "30/12/2026 10:03",
+      "prazo": "14/01/2027 11:03",
+      "valor": "R$ 0,00",
+      "chave": "819D12ADC8F546018A5328AF317D2343"
+    },
     {
       "numero": "4353024",
       "contrato": "01801/2023",
