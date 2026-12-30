@@ -1,6 +1,6 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T13:57:16.777Z",
+  "at": "2026-12-30T14:35:02.707Z",
   "total": 98,
   "rows": [
     {
@@ -188,11 +188,11 @@
       "contrato": "01801/2023",
       "item": "PORTA COMUM",
       "descricao": "Solicito remanejamento de porta que da acesso ao arquivo, para que fique logo após a saleta de troc",
-      "status": "Orçamento Enviado",
+      "status": "Aberto",
       "unidade": "3203 - JORGE AMADO, BA",
       "abertura": "28/12/2026 15:29",
-      "prazo": "",
-      "valor": "R$ 656,12",
+      "prazo": "12/01/2027 16:29",
+      "valor": "R$ 0,00",
       "chave": "6A88F92CF263440D892123AC86390EA8"
     },
     {
@@ -260,7 +260,7 @@
       "contrato": "01801/2023",
       "item": "AR CONDICIONADO CENTRAL - MANUTENÇÃO",
       "descricao": "AR CONDICIONADO ESTÁ DESLIGADO, VERIFICAMOS O DISJUNTOR MAS NÃO TEM PROBLEMA",
-      "status": "Aberto",
+      "status": "Executado",
       "unidade": "0636 - IPIAU, BA",
       "abertura": "28/12/2026 12:32",
       "prazo": "29/12/2026 13:32",
@@ -272,7 +272,7 @@
       "contrato": "01801/2023",
       "item": "AR CONDICIONADO SPLIT OU JANELA - MANUTENÇÃO",
       "descricao": "PREZADOS(AS) O AR CONDICIONADO DO AUTO ATENDIMENTO ESTÁ CONDENSANDO E MOLHANDO O PISO DA SALA DO AT",
-      "status": "Aberto",
+      "status": "Executado",
       "unidade": "0636 - IPIAU, BA",
       "abertura": "28/12/2026 12:02",
       "prazo": "31/12/2026 13:02",
@@ -872,7 +872,7 @@
       "contrato": "01801/2023",
       "item": "AR CONDICIONADO CENTRAL - MANUTENÇÃO",
       "descricao": "ar condicionado com problema, não gela.",
-      "status": "Aberto",
+      "status": "Executado",
       "unidade": "0636 - IPIAU, BA",
       "abertura": "15/12/2026 08:12",
       "prazo": "16/12/2026 09:12",
