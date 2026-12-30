@@ -1,8 +1,20 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T12:35:39.913Z",
-  "total": 94,
+  "at": "2026-12-30T12:47:08.940Z",
+  "total": 95,
   "rows": [
+    {
+      "numero": "4352966",
+      "contrato": "01801/2023",
+      "item": "AR CONDICIONADO CENTRAL - MANUTENÇÃO",
+      "descricao": "Solicitamos a manutenção do duto do ar condicionado central, está rasgado no teto do salão principa",
+      "status": "Aberto",
+      "unidade": "0636 - IPIAU, BA",
+      "abertura": "30/12/2026 09:41",
+      "prazo": "31/12/2026 10:41",
+      "valor": "R$ 0,00",
+      "chave": "B296E9A88AF741A08811AB5BD711B2BD"
+    },
     {
       "numero": "4352355",
       "contrato": "01801/2023",
