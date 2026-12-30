@@ -1,8 +1,32 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T12:49:06.115Z",
-  "total": 95,
+  "at": "2026-12-30T13:09:52.719Z",
+  "total": 97,
   "rows": [
+    {
+      "numero": "4353024",
+      "contrato": "01801/2023",
+      "item": "TORNEIRA - MANUTENÇÃO",
+      "descricao": "Encanamento e/ou torneira que leva água até a pia da copa está com pouca vazão... Verificar.",
+      "status": "Aberto",
+      "unidade": "0069 - ILHEUS, BA",
+      "abertura": "30/12/2026 10:00",
+      "prazo": "04/01/2027 11:00",
+      "valor": "R$ 0,00",
+      "chave": "305FE565827F4D00BD724E0617BDD75C"
+    },
+    {
+      "numero": "4353004",
+      "contrato": "01801/2023",
+      "item": "TORNEIRA - MANUTENÇÃO",
+      "descricao": "Prezados, bom dia. Solicito, por gentileza, suporte para manutenção da torneira banheiro clientes. ",
+      "status": "Aberto",
+      "unidade": "4668 - ITACARE, BA",
+      "abertura": "30/12/2026 09:54",
+      "prazo": "04/01/2027 10:54",
+      "valor": "R$ 0,00",
+      "chave": "9EBCDF55F7364479BAB29B2661493DC9"
+    },
     {
       "numero": "4352966",
       "contrato": "01801/2023",
@@ -20,11 +44,11 @@
       "contrato": "01801/2023",
       "item": "FORRO - MANUTENÇÃO",
       "descricao": "Fazer a troca do forro do teto da agência no segundo andar, risco de queda para o cliente.",
-      "status": "Aberto",
+      "status": "Executado",
       "unidade": "0636 - IPIAU, BA",
       "abertura": "29/12/2026 15:32",
       "prazo": "13/01/2027 16:32",
-      "valor": "R$ 3.360,04",
+      "valor": "R$ 0,00",
       "chave": "6F89EA539DED4F1B83E897E42B73258C"
     },
     {
@@ -92,7 +116,7 @@
       "contrato": "01801/2023",
       "item": "LAMPADA - SUBSTITUIR",
       "descricao": "Solicito substituição de uma lâmpada (dentro da casa-forte).",
-      "status": "Aberto",
+      "status": "Executado",
       "unidade": "0636 - IPIAU, BA",
       "abertura": "29/12/2026 09:59",
       "prazo": "05/01/2027 10:59",
