@@ -1,8 +1,20 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T14:35:59.419Z",
-  "total": 98,
+  "at": "2026-12-30T17:00:04.476Z",
+  "total": 99,
   "rows": [
+    {
+      "numero": "4353413",
+      "contrato": "01801/2023",
+      "item": "ADEQUAÇÃO PPCI",
+      "descricao": "Emissão de ART de manutenção dos equipamentos de segurança contra incêndio para composição do proce",
+      "status": "Aberto",
+      "unidade": "3560 - ITUBERA, BA",
+      "abertura": "30/12/2026 13:46",
+      "prazo": "14/01/2027 14:46",
+      "valor": "R$ 0,00",
+      "chave": "6D2D55994B2E41F8B08B64C1A1D3102E"
+    },
     {
       "numero": "4353030",
       "contrato": "01801/2023",
@@ -632,10 +644,10 @@
       "contrato": "01801/2023",
       "item": "CIVIL",
       "descricao": "-serviços para fechamento das casas de máquinas, remoção dos splits que foram instalados provisoria",
-      "status": "Orçamento Enviado",
+      "status": "Em atendimento",
       "unidade": "0635 - ITAPETINGA, BA",
       "abertura": "22/12/2026 10:26",
-      "prazo": "",
+      "prazo": "06/01/2027 11:26",
       "valor": "R$ 35.017,45",
       "chave": "1F934B7010404B03A9D1F7224622406E"
     },
@@ -1004,7 +1016,7 @@
       "contrato": "01801/2023",
       "item": "AR CONDICIONADO CENTRAL - MANUTENÇÃO",
       "descricao": "Chamado aberto para a segunda etapa da obra de automatização da climatização na unidade. OES 4750.",
-      "status": "Em atendimento",
+      "status": "Executado",
       "unidade": "0079 - VITORIA DA CONQUISTA, BA",
       "abertura": "01/12/2026 12:03",
       "prazo": "02/12/2026 13:03",
