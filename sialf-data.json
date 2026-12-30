@@ -1,8 +1,20 @@
 {
   "source": "SIALF",
-  "at": "2026-12-30T18:15:01.039Z",
-  "total": 99,
+  "at": "2026-12-30T19:17:56.301Z",
+  "total": 100,
   "rows": [
+    {
+      "numero": "4353577",
+      "contrato": "01801/2023",
+      "item": "VASO SANITÁRIO - MANUTENÇÃO",
+      "descricao": "Solicitamos a substituição dos assentos dos vasos sanitários do banheiro feminino, que se encontram",
+      "status": "Aberto",
+      "unidade": "5212 - SEV VITORIA DA CONQUISTA",
+      "abertura": "30/12/2026 15:15",
+      "prazo": "04/01/2027 16:15",
+      "valor": "R$ 0,00",
+      "chave": "9E75E2B2F0CD4A92BD4F9785C24376F8"
+    },
     {
       "numero": "4353413",
       "contrato": "01801/2023",
@@ -356,11 +368,11 @@
       "contrato": "01801/2023",
       "item": "CIVIL",
       "descricao": "Conforme tratado junto a Agente de Ambiência, solicitamos correção do telhado danificado.",
-      "status": "Aberto",
+      "status": "Orçamento Enviado",
       "unidade": "4664 - BELMONTE, BA",
       "abertura": "23/12/2026 17:27",
-      "prazo": "07/01/2027 18:27",
-      "valor": "R$ 0,00",
+      "prazo": "",
+      "valor": "R$ 6.202,31",
       "chave": "60E9751C6ED7464980703B5A67543778"
     },
     {
